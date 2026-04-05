@@ -122,14 +122,32 @@ export default function LandingPage() {
     );
   };
 
-  // --- Calculator State ---
+  // --- Calculator State (Grupo I0515 — 196 meses, Taxa Adm 0,1% a.m.) ---
+  const PLANOS: Array<{ credito: number; semOferta: number; primeiroMes: number; demaisParcelas: number }> = [
+    { credito: 280000,  semOferta: 7328,  primeiroMes: 6550,  demaisParcelas: 950  },
+    { credito: 300000,  semOferta: 7852,  primeiroMes: 7018,  demaisParcelas: 1018 },
+    { credito: 320000,  semOferta: 8375,  primeiroMes: 7486,  demaisParcelas: 1086 },
+    { credito: 340000,  semOferta: 8898,  primeiroMes: 7954,  demaisParcelas: 1154 },
+    { credito: 360000,  semOferta: 9422,  primeiroMes: 8422,  demaisParcelas: 1222 },
+    { credito: 380000,  semOferta: 9945,  primeiroMes: 8890,  demaisParcelas: 1290 },
+    { credito: 400000,  semOferta: 10469, primeiroMes: 9358,  demaisParcelas: 1358 },
+    { credito: 420000,  semOferta: 10992, primeiroMes: 9826,  demaisParcelas: 1426 },
+    { credito: 440000,  semOferta: 11516, primeiroMes: 10293, demaisParcelas: 1493 },
+    { credito: 460000,  semOferta: 12039, primeiroMes: 10761, demaisParcelas: 1561 },
+    { credito: 480000,  semOferta: 12563, primeiroMes: 11229, demaisParcelas: 1629 },
+    { credito: 500000,  semOferta: 13086, primeiroMes: 11697, demaisParcelas: 1697 },
+    { credito: 520000,  semOferta: 13610, primeiroMes: 12165, demaisParcelas: 1765 },
+    { credito: 540000,  semOferta: 14133, primeiroMes: 12633, demaisParcelas: 1833 },
+    { credito: 560000,  semOferta: 14657, primeiroMes: 13101, demaisParcelas: 1901 },
+  ];
+
   const [creditAmount, setCreditAmount] = useState<number>(300000);
-  const months = 200;
-  const adminFeeFactor = 1.2; // 20% total admin fee over period
-  const standardInstallment = (creditAmount / months) * adminFeeFactor;
-  const reducedInstallment = standardInstallment * 0.55; // 45% reduction
-  const monthlySavings = standardInstallment - reducedInstallment;
-  const totalSavingsUntilContemplation = monthlySavings * 100; // assuming avg 100 months to contemplate for illustration
+  const planoAtual = PLANOS.find(p => p.credito === creditAmount) ?? PLANOS[1];
+  const standardInstallment = planoAtual.semOferta;
+  const reducedInstallment  = planoAtual.demaisParcelas;
+  const firstInstallment    = planoAtual.primeiroMes;
+  const monthlySavings      = standardInstallment - reducedInstallment;
+  const months              = 196;
 
   const formatCurrency = (val: number) =>
     new Intl.NumberFormat("pt-BR", {
@@ -400,7 +418,7 @@ export default function LandingPage() {
             <div className="grid grid-cols-3 divide-x divide-border/30">
               {[
                 { label: "Grupos Disponíveis", value: "+900" },
-                { label: "Anos de Mercado", value: "30+" },
+                { label: "Anos de Mercado", value: "40+" },
                 { label: "Contemplações Realizadas", value: "Milhares" },
               ].map((stat, i) => (
                 <div key={i} className="text-center px-4">
@@ -541,26 +559,30 @@ export default function LandingPage() {
                       </div>
                       <Slider 
                         defaultValue={[300000]} 
-                        max={1000000} 
-                        min={100000} 
-                        step={50000}
+                        max={560000} 
+                        min={280000} 
+                        step={20000}
                         onValueChange={(val) => setCreditAmount(val[0])}
                         className="py-4"
                       />
                       <div className="flex justify-between text-xs text-muted-foreground mt-2">
-                        <span>R$ 100k</span>
-                        <span>R$ 1M</span>
+                        <span>R$ 280k</span>
+                        <span>R$ 560k</span>
                       </div>
                     </div>
 
-                    <div className="space-y-4">
-                      <div className="p-4 rounded-xl bg-background border border-border flex justify-between items-center">
-                        <span className="text-muted-foreground">Prazo do Grupo</span>
-                        <span className="font-semibold">{months} meses</span>
+                    <div className="space-y-3">
+                      <div className="p-3 rounded-xl bg-background border border-border flex justify-between items-center">
+                        <span className="text-muted-foreground text-sm">Grupo</span>
+                        <span className="font-semibold text-sm">I0515 — {months} meses</span>
                       </div>
-                      <div className="p-4 rounded-xl bg-background border border-border flex justify-between items-center">
-                        <span className="text-muted-foreground">Taxa Administrativa Total</span>
-                        <span className="font-semibold">20% (estimada)</span>
+                      <div className="p-3 rounded-xl bg-background border border-border flex justify-between items-center">
+                        <span className="text-muted-foreground text-sm">Taxa Adm</span>
+                        <span className="font-semibold text-sm">0,1% ao mês (21% total)</span>
+                      </div>
+                      <div className="p-3 rounded-xl bg-background border border-border flex justify-between items-center">
+                        <span className="text-muted-foreground text-sm">Lance Fixo</span>
+                        <span className="font-semibold text-sm">40% · Lance Embutido 30%</span>
                       </div>
                     </div>
                   </div>
@@ -568,23 +590,24 @@ export default function LandingPage() {
                   <div className="p-8 md:p-12 bg-primary/5 flex flex-col justify-center">
                     <h3 className="text-xl font-semibold mb-6">Comparativo de Parcelas</h3>
                     
-                    <div className="space-y-6 mb-8">
-                      <div>
-                        <div className="flex justify-between mb-1">
-                          <span className="text-muted-foreground">Parcela Padrão (100%)</span>
-                          <span className="font-medium line-through decoration-red-500/50">{formatCurrency(standardInstallment)}</span>
-                        </div>
+                    <div className="space-y-5 mb-8">
+                      <div className="flex justify-between items-center py-3 border-b border-border/50">
+                        <span className="text-muted-foreground text-sm">Parcela sem Oferta</span>
+                        <span className="font-medium line-through decoration-red-500/60 text-muted-foreground">{formatCurrency(standardInstallment)}</span>
                       </div>
 
-                      <div>
-                        <div className="flex justify-between mb-1">
-                          <span className="font-semibold text-primary flex items-center gap-2">
-                            Campanha Acelera <Badge variant="default" className="bg-primary/20 text-primary hover:bg-primary/20">-45%</Badge>
-                          </span>
-                          <span className="text-2xl font-bold text-primary">{formatCurrency(reducedInstallment)}</span>
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-2">Valor válido até a contemplação (aprovação do crédito).</p>
+                      <div className="flex justify-between items-center py-3 border-b border-border/50">
+                        <span className="text-sm text-muted-foreground">1º mês (Entrada + Parcela)</span>
+                        <span className="font-semibold">{formatCurrency(firstInstallment)}</span>
                       </div>
+
+                      <div className="flex justify-between items-center py-2">
+                        <span className="font-semibold text-primary flex items-center gap-2">
+                          Demais Parcelas <Badge variant="default" className="bg-primary/20 text-primary hover:bg-primary/20 text-xs">-45%</Badge>
+                        </span>
+                        <span className="text-3xl font-bold text-primary">{formatCurrency(reducedInstallment)}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground -mt-2">Parcelas reduzidas até a contemplação. Sujeito a sorteio e lance.</p>
                     </div>
 
                     <div className="pt-6 border-t border-primary/10">
