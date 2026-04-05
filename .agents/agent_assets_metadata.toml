@@ -18,3 +18,9 @@ id = "BjzwkJwrSOAOjp5AJMCNP"
 uri = "file://attached_assets/generated_images/financial-planning.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "_EtCEQqu-v9H4bJPXhhXh"
+uri = "file://attached_assets/generated_images/hero-skyline-bg.png"
+type = "image"
+title = "generated_image"

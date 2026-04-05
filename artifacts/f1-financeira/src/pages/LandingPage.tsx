@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 
 import heroBuildingImg from "@assets/generated_images/hero-building.png";
+import heroSkylineBg from "@assets/generated_images/hero-skyline-bg.png";
 import luxuryInteriorImg from "@assets/generated_images/luxury-interior.png";
 import financialPlanningImg from "@assets/generated_images/financial-planning.png";
 import {
@@ -150,20 +151,22 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="relative pt-24 pb-20 lg:pt-32 lg:pb-28 overflow-hidden bg-background">
-        {/* Background building image — right half, with dark gradient overlay */}
-        <div className="absolute inset-y-0 right-0 w-full lg:w-1/2 z-0 pointer-events-none">
+        {/* Full-bleed hero background image */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <img
-            src={heroBuildingImg}
+            src={heroSkylineBg}
             alt=""
             aria-hidden="true"
-            className="w-full h-full object-cover object-center opacity-25"
+            className="w-full h-full object-cover object-center"
+            style={{ opacity: 0.45 }}
           />
-          {/* Left-to-right gradient so the image fades into the left content */}
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
-          {/* Bottom fade */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+          {/* Dark vignette overlay — preserves text contrast on both columns */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/75 to-background/50"></div>
+          {/* Bottom fade into the next section */}
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/60"></div>
+          {/* Subtle blue tint aligned with brand palette */}
+          <div className="absolute inset-0 bg-primary/10 mix-blend-color"></div>
         </div>
-        <div className="absolute inset-0 z-0 opacity-30 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/40 via-background to-transparent"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
