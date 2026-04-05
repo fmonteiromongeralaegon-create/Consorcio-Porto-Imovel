@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 
+import { PortoBankLogo } from "@/components/PortoBankLogo";
 import heroBuildingImg from "@assets/generated_images/hero-building.png";
 import heroSkylineBg from "@assets/generated_images/hero-skyline-bg.png";
 import luxuryInteriorImg from "@assets/generated_images/luxury-interior.png";
@@ -139,6 +140,36 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-[100dvh] bg-background text-foreground selection:bg-primary/30 font-sans overflow-x-hidden">
+      {/* Fixed top navbar */}
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-xl">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between h-16">
+            {/* Left: F1 brand */}
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-bold tracking-tight">
+                F1 <span className="text-primary">Soluções</span>
+              </span>
+              <span className="hidden sm:block text-muted-foreground/40 text-sm">|</span>
+              <span className="hidden sm:block text-xs text-muted-foreground">Corretora Autorizada</span>
+            </div>
+
+            {/* Center: Porto Bank logo */}
+            <div className="flex items-center gap-2">
+              <PortoBankLogo height={30} />
+            </div>
+
+            {/* Right: CTA */}
+            <a
+              href="#"
+              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+              className="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-primary border border-primary/30 rounded-full px-4 py-1.5 hover:bg-primary/10 transition-colors"
+            >
+              Simular Agora
+            </a>
+          </div>
+        </div>
+      </header>
+
       {/* Floating WhatsApp */}
       <a
         href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Cons%C3%B3rcio%20de%20Im%C3%B3veis%20Porto%20Seguro.%20Pode%20me%20ajudar%3F"
@@ -175,9 +206,16 @@ export default function LandingPage() {
               variants={staggerContainer}
               className="max-w-2xl"
             >
-              <motion.div variants={fadeUp} className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Autorizado Porto Seguro Bank</span>
+              <motion.div variants={fadeUp} className="mb-8 flex items-center gap-4">
+                {/* Porto Bank logo badge */}
+                <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 backdrop-blur-sm">
+                  <PortoBankLogo height={32} />
+                  <div className="w-px h-7 bg-white/20" />
+                  <div>
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">Parceiro Oficial</p>
+                    <p className="text-xs font-semibold text-foreground mt-0.5">Consórcio Imobiliário</p>
+                  </div>
+                </div>
               </motion.div>
               <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-tight mb-6">
                 Construa seu patrimônio com a <span className="text-gradient-porto">inteligência</span> que o mercado exige.
@@ -315,15 +353,20 @@ export default function LandingPage() {
       </section>
 
       {/* Logos Section */}
-      <section className="py-10 border-y border-border/50 bg-muted/20">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm font-medium text-muted-foreground mb-6 tracking-widest uppercase">PARCEIRO OFICIAL</p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
-            {/* Minimalist representation of bank partners - using icons for simplicity as no images are provided */}
-            <div className="flex items-center gap-2 text-2xl font-bold text-foreground">
-              <Landmark className="w-8 h-8 text-primary" />
-              <span>PortoBank</span>
+      <section className="py-8 border-y border-border/50 bg-muted/20">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12">
+            <p className="text-xs font-medium text-muted-foreground tracking-widest uppercase whitespace-nowrap">
+              Produto Autorizado
+            </p>
+            <div className="w-24 sm:w-px sm:h-8 h-px bg-border/60" />
+            <div className="opacity-80 hover:opacity-100 transition-opacity duration-300">
+              <PortoBankLogo height={38} />
             </div>
+            <div className="w-24 sm:w-px sm:h-8 h-px bg-border/60" />
+            <p className="text-xs text-muted-foreground text-center sm:text-left max-w-xs">
+              Grupo Porto — uma das maiores seguradoras do Brasil, com mais de 35 anos de história.
+            </p>
           </div>
         </div>
       </section>
