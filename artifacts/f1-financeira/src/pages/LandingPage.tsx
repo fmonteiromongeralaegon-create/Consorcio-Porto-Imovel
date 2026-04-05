@@ -155,7 +155,7 @@ export default function LandingPage() {
 
             {/* Center: Porto Bank logo */}
             <div className="flex items-center gap-2">
-              <PortoBankLogo height={30} />
+              <PortoBankLogo height={44} />
             </div>
 
             {/* Right: CTA */}
@@ -209,7 +209,7 @@ export default function LandingPage() {
               <motion.div variants={fadeUp} className="mb-8 flex items-center gap-4">
                 {/* Porto Bank logo badge */}
                 <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 backdrop-blur-sm">
-                  <PortoBankLogo height={32} />
+                  <PortoBankLogo height={44} />
                   <div className="w-px h-7 bg-white/20" />
                   <div>
                     <p className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">Parceiro Oficial</p>
@@ -361,7 +361,7 @@ export default function LandingPage() {
             </p>
             <div className="w-24 sm:w-px sm:h-8 h-px bg-border/60" />
             <div className="opacity-80 hover:opacity-100 transition-opacity duration-300">
-              <PortoBankLogo height={38} />
+              <PortoBankLogo height={52} />
             </div>
             <div className="w-24 sm:w-px sm:h-8 h-px bg-border/60" />
             <p className="text-xs text-muted-foreground text-center sm:text-left max-w-xs">
