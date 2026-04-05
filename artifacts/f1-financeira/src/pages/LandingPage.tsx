@@ -1,0 +1,656 @@
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import {
+  Building2,
+  TrendingDown,
+  ShieldCheck,
+  Percent,
+  Calculator,
+  ArrowRight,
+  CheckCircle2,
+  XCircle,
+  MessageSquare,
+  Landmark,
+  PiggyBank,
+  Check
+} from "lucide-react";
+
+import { useCreateLead, CreateLeadBodyCreditValue } from "@workspace/api-client-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Card, CardContent } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
+
+// --- Form Schema ---
+const formSchema = z.object({
+  name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
+  email: z.string().email("E-mail inválido"),
+  whatsapp: z.string().min(14, "WhatsApp inválido").max(15, "WhatsApp inválido"),
+  creditValue: z.nativeEnum(CreateLeadBodyCreditValue, {
+    errorMap: () => ({ message: "Selecione o valor do crédito" }),
+  }),
+});
+
+// --- WhatsApp Mask ---
+const maskWhatsApp = (value: string) => {
+  return value
+    .replace(/\D/g, "")
+    .replace(/^(\d{2})(\d)/g, "($1) $2")
+    .replace(/(\d)(\d{4})$/, "$1-$2")
+    .slice(0, 15);
+};
+
+// --- Animations ---
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+export default function LandingPage() {
+  const { toast } = useToast();
+  const createLead = useCreateLead();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      whatsapp: "",
+      creditValue: undefined,
+    },
+  });
+
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    createLead.mutate(
+      { data: values },
+      {
+        onSuccess: () => {
+          toast({
+            title: "Proposta enviada com sucesso!",
+            description: "Nossa equipe entrará em contato em breve.",
+          });
+          form.reset();
+        },
+        onError: () => {
+          toast({
+            title: "Erro ao enviar proposta",
+            description: "Ocorreu um erro inesperado. Tente novamente.",
+            variant: "destructive",
+          });
+        },
+      }
+    );
+  };
+
+  // --- Calculator State ---
+  const [creditAmount, setCreditAmount] = useState<number>(300000);
+  const months = 200;
+  const adminFeeFactor = 1.2; // 20% total admin fee over period
+  const standardInstallment = (creditAmount / months) * adminFeeFactor;
+  const reducedInstallment = standardInstallment * 0.55; // 45% reduction
+  const monthlySavings = standardInstallment - reducedInstallment;
+  const totalSavingsUntilContemplation = monthlySavings * 100; // assuming avg 100 months to contemplate for illustration
+
+  const formatCurrency = (val: number) =>
+    new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      maximumFractionDigits: 0,
+    }).format(val);
+
+  return (
+    <div className="min-h-[100dvh] bg-background text-foreground selection:bg-primary/30 font-sans overflow-x-hidden">
+      {/* Floating WhatsApp */}
+      <a
+        href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Cons%C3%B3rcio%20de%20Im%C3%B3veis%20Porto%20Seguro.%20Pode%20me%20ajudar%3F"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg transition-transform hover:scale-110 flex items-center justify-center"
+      >
+        <MessageSquare className="w-6 h-6" />
+      </a>
+
+      {/* Hero Section */}
+      <section className="relative pt-24 pb-20 lg:pt-32 lg:pb-28 overflow-hidden bg-background">
+        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/40 via-background to-background"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={staggerContainer}
+              className="max-w-2xl"
+            >
+              <motion.div variants={fadeUp} className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Autorizado Porto Seguro Bank</span>
+              </motion.div>
+              <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-tight mb-6">
+                Construa seu patrimônio com a <span className="text-gradient-porto">inteligência</span> que o mercado exige.
+              </motion.h1>
+              <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
+                Consórcio de Imóveis Porto Seguro. Reduza suas parcelas em <strong className="text-foreground">45% até a contemplação</strong> e fuja dos juros abusivos do financiamento bancário.
+              </motion.p>
+              
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 mb-10">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <TrendingDown className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Sem Juros</p>
+                    <p className="text-xs text-muted-foreground">Apenas taxa administrativa</p>
+                  </div>
+                </div>
+                <div className="hidden sm:block w-px h-10 bg-border"></div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <Percent className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Adesão Diluída</p>
+                    <p className="text-xs text-muted-foreground">Sem peso no ato</p>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Form Card */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="lg:ml-auto w-full max-w-md"
+            >
+              <Card className="border-border/50 bg-card/50 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-porto"></div>
+                <CardContent className="p-8">
+                  <h3 className="text-2xl font-semibold mb-2">Simule seu Crédito</h3>
+                  <p className="text-sm text-muted-foreground mb-6">Descubra as condições exclusivas da Campanha Acelera.</p>
+                  
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Nome completo</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Seu nome" className="bg-background/50" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>E-mail</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="seu@email.com" className="bg-background/50" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="whatsapp"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>WhatsApp</FormLabel>
+                            <FormControl>
+                              <Input 
+                                placeholder="(11) 99999-9999" 
+                                className="bg-background/50" 
+                                {...field} 
+                                onChange={(e) => field.onChange(maskWhatsApp(e.target.value))}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="creditValue"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Valor do Crédito</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="bg-background/50">
+                                  <SelectValue placeholder="Selecione o valor" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="100000">R$ 100.000</SelectItem>
+                                <SelectItem value="200000">R$ 200.000</SelectItem>
+                                <SelectItem value="300000">R$ 300.000</SelectItem>
+                                <SelectItem value="500000">R$ 500.000</SelectItem>
+                                <SelectItem value="750000">R$ 750.000</SelectItem>
+                                <SelectItem value="1000000">R$ 1.000.000</SelectItem>
+                                <SelectItem value="acima">Acima de R$ 1.000.000</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button 
+                        type="submit" 
+                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-12 mt-4 text-base font-semibold transition-all"
+                        disabled={createLead.isPending}
+                      >
+                        {createLead.isPending ? "Enviando..." : "Receber Simulação Gratuita"}
+                        {!createLead.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
+                      </Button>
+                      <p className="text-[10px] text-center text-muted-foreground mt-4">
+                        Sujeito a análise de crédito.
+                      </p>
+                    </form>
+                  </Form>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Logos Section */}
+      <section className="py-10 border-y border-border/50 bg-muted/20">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-sm font-medium text-muted-foreground mb-6 tracking-widest uppercase">PARCEIRO OFICIAL</p>
+          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+            {/* Minimalist representation of bank partners - using icons for simplicity as no images are provided */}
+            <div className="flex items-center gap-2 text-2xl font-bold text-foreground">
+              <Landmark className="w-8 h-8 text-primary" />
+              <span>PortoBank</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Campanha Acelera</h2>
+            <p className="text-lg text-muted-foreground">Condições institucionais projetadas para maximizar seu fluxo de caixa durante o planejamento patrimonial.</p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+              <CardContent className="p-8">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
+                  <TrendingDown className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">45% de Redução</h3>
+                <p className="text-muted-foreground">Sua parcela é reduzida quase pela metade até a contemplação. Maior capacidade de poupança mensal.</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+              <CardContent className="p-8">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
+                  <Percent className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Adesão Diluída</h3>
+                <p className="text-muted-foreground">A taxa de adesão não é cobrada à vista. Ela é pulverizada ao longo das parcelas do plano sem juros.</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+              <CardContent className="p-8">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
+                  <Building2 className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Poder de Alavancagem</h3>
+                <p className="text-muted-foreground">Utilize o lance embutido ou seu FGTS. Flexibilidade total para acelerar sua contemplação no grupo.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section className="py-24 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Consórcio vs. Financiamento</h2>
+            <p className="text-lg text-muted-foreground">Entenda por que investidores sofisticados evitam o financiamento imobiliário tradicional.</p>
+          </div>
+
+          <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+            <Card className="bg-background border-border relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-1 bg-red-500/50"></div>
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-semibold mb-6 flex items-center gap-3">
+                  <XCircle className="text-red-500 w-6 h-6" /> Financiamento Bancário
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3 text-muted-foreground">
+                    <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-red-500/50 shrink-0" />
+                    <span>Juros compostos altos que multiplicam o valor do imóvel em até 3x.</span>
+                  </li>
+                  <li className="flex items-start gap-3 text-muted-foreground">
+                    <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-red-500/50 shrink-0" />
+                    <span>Exige entrada de 20% a 30% em dinheiro no ato da compra.</span>
+                  </li>
+                  <li className="flex items-start gap-3 text-muted-foreground">
+                    <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-red-500/50 shrink-0" />
+                    <span>Rigorosa e demorada análise de crédito inicial.</span>
+                  </li>
+                  <li className="flex items-start gap-3 text-muted-foreground">
+                    <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-red-500/50 shrink-0" />
+                    <span>Parcelas iniciais extremamente altas (Tabela SAC).</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-primary/5 border-primary/20 relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-semibold mb-6 flex items-center gap-3 text-primary">
+                  <CheckCircle2 className="w-6 h-6" /> Consórcio Porto Seguro
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3 text-foreground font-medium">
+                    <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    <span>Zero juros. Apenas uma taxa de administração fixa e diluída.</span>
+                  </li>
+                  <li className="flex items-start gap-3 text-foreground font-medium">
+                    <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    <span>Não exige valor de entrada obrigatória para iniciar o plano.</span>
+                  </li>
+                  <li className="flex items-start gap-3 text-foreground font-medium">
+                    <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    <span>Lance embutido: use parte do próprio crédito para ofertar um lance.</span>
+                  </li>
+                  <li className="flex items-start gap-3 text-foreground font-medium">
+                    <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    <span>Campanha Acelera: Parcela 45% menor até a contemplação.</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Calculator */}
+      <section className="py-24 bg-background border-y border-border/50">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Simulador de Economia</h2>
+              <p className="text-lg text-muted-foreground">Ajuste o valor do crédito e veja o impacto da Campanha Acelera na sua parcela mensal.</p>
+            </div>
+
+            <Card className="bg-card border-border overflow-hidden">
+              <CardContent className="p-0">
+                <div className="grid md:grid-cols-2">
+                  <div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-border bg-muted/10">
+                    <div className="mb-8">
+                      <div className="flex justify-between items-end mb-4">
+                        <label className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Valor do Crédito</label>
+                        <span className="text-3xl font-bold text-primary">{formatCurrency(creditAmount)}</span>
+                      </div>
+                      <Slider 
+                        defaultValue={[300000]} 
+                        max={1000000} 
+                        min={100000} 
+                        step={50000}
+                        onValueChange={(val) => setCreditAmount(val[0])}
+                        className="py-4"
+                      />
+                      <div className="flex justify-between text-xs text-muted-foreground mt-2">
+                        <span>R$ 100k</span>
+                        <span>R$ 1M</span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="p-4 rounded-xl bg-background border border-border flex justify-between items-center">
+                        <span className="text-muted-foreground">Prazo do Grupo</span>
+                        <span className="font-semibold">{months} meses</span>
+                      </div>
+                      <div className="p-4 rounded-xl bg-background border border-border flex justify-between items-center">
+                        <span className="text-muted-foreground">Taxa Administrativa Total</span>
+                        <span className="font-semibold">20% (estimada)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-8 md:p-12 bg-primary/5 flex flex-col justify-center">
+                    <h3 className="text-xl font-semibold mb-6">Comparativo de Parcelas</h3>
+                    
+                    <div className="space-y-6 mb-8">
+                      <div>
+                        <div className="flex justify-between mb-1">
+                          <span className="text-muted-foreground">Parcela Padrão (100%)</span>
+                          <span className="font-medium line-through decoration-red-500/50">{formatCurrency(standardInstallment)}</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between mb-1">
+                          <span className="font-semibold text-primary flex items-center gap-2">
+                            Campanha Acelera <Badge variant="default" className="bg-primary/20 text-primary hover:bg-primary/20">-45%</Badge>
+                          </span>
+                          <span className="text-2xl font-bold text-primary">{formatCurrency(reducedInstallment)}</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-2">Valor válido até a contemplação (aprovação do crédito).</p>
+                      </div>
+                    </div>
+
+                    <div className="pt-6 border-t border-primary/10">
+                      <div className="flex items-start gap-4">
+                        <div className="w-10 h-10 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center shrink-0">
+                          <PiggyBank className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium">Economia mensal pré-contemplação</p>
+                          <p className="text-2xl font-bold text-green-500">{formatCurrency(monthlySavings)}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-24 bg-muted/20">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">A Jornada do Investidor</h2>
+            <p className="text-lg text-muted-foreground">Um processo transparente, seguro e estruturado para o seu sucesso financeiro.</p>
+          </div>
+
+          <div className="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { num: "01", title: "Estruturação", desc: "Definimos o crédito ideal e a melhor estratégia de lances para o seu perfil." },
+              { num: "02", title: "Adesão Facilitada", desc: "Entrada no grupo Porto Seguro com taxa diluída e parcela reduzida em 45%." },
+              { num: "03", title: "Contemplação", desc: "Participação mensal via sorteio, lance fixo, lance livre ou lance embutido." },
+              { num: "04", title: "Aquisição", desc: "Crédito liberado. Compre imóveis residenciais, comerciais, terrenos ou construa." }
+            ].map((step, i) => (
+              <div key={i} className="relative">
+                {i !== 3 && <div className="hidden lg:block absolute top-6 left-[60%] w-full h-px bg-border z-0"></div>}
+                <div className="relative z-10 bg-muted/20 w-12 h-12 rounded-full border border-border flex items-center justify-center text-lg font-bold text-primary mb-6">
+                  {step.num}
+                </div>
+                <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
+                <p className="text-sm text-muted-foreground">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Perguntas Frequentes</h2>
+              <p className="text-lg text-muted-foreground">Esclareça suas dúvidas sobre a operação do Consórcio Imobiliário.</p>
+            </div>
+
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="q1" className="border-border">
+                <AccordionTrigger className="text-left text-lg font-medium hover:text-primary">É mais barato que o financiamento bancário?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-base">
+                  Sim. Diferente do financiamento, o consórcio não possui juros compostos. Há apenas a cobrança de uma taxa de administração fixa, que é diluída ao longo de todo o prazo do plano, resultando em um Custo Efetivo Total (CET) imensamente inferior.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="q2" className="border-border">
+                <AccordionTrigger className="text-left text-lg font-medium hover:text-primary">Como funciona o lance embutido?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-base">
+                  O lance embutido permite que você utilize um percentual do próprio crédito da carta para ofertar como lance. Isso significa que você não precisa descapitalizar recursos próprios para tentar antecipar sua contemplação.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="q3" className="border-border">
+                <AccordionTrigger className="text-left text-lg font-medium hover:text-primary">Tem contemplação garantida?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-base">
+                  Não. A contemplação ocorre exclusivamente por sorteio mensal ou por lance (livre, fixo ou embutido), sujeitos à disponibilidade do grupo. Estruturamos a melhor estratégia estatística, mas a administradora não garante datas específicas.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="q4" className="border-border">
+                <AccordionTrigger className="text-left text-lg font-medium hover:text-primary">Posso usar o meu FGTS?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-base">
+                  Sim. O FGTS pode ser utilizado para ofertar lance, complementar o valor da carta de crédito na compra do imóvel residencial (respeitando as regras da Caixa), ou para abater/amortizar o saldo devedor após a contemplação.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="q5" className="border-border">
+                <AccordionTrigger className="text-left text-lg font-medium hover:text-primary">O que é a taxa de adesão?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-base">
+                  É um valor pago inicialmente para ingressar no grupo. Na Campanha Acelera, essa taxa não precisa ser paga integralmente à vista; ela é diluída nas suas parcelas mensais sem qualquer acréscimo de juros.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="q6" className="border-border">
+                <AccordionTrigger className="text-left text-lg font-medium hover:text-primary">Para que serve o crédito?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-base">
+                  Após a contemplação, a carta de crédito pode ser utilizada para aquisição de imóveis residenciais ou comerciais (novos ou usados), compra de terrenos, construção, reformas estruturais, ou até mesmo para quitar um financiamento imobiliário próprio existente.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 bg-primary relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-overlay"></div>
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <h2 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-6">Pronto para otimizar seu capital?</h2>
+          <p className="text-primary-foreground/80 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+            Fale com um de nossos especialistas e receba um estudo de viabilidade gratuito e personalizado para o seu objetivo.
+          </p>
+          <Button 
+            size="lg" 
+            variant="secondary" 
+            className="h-14 px-8 text-lg font-bold"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            Fazer Simulação Agora
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-background border-t border-border pt-16 pb-8">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-12 mb-12">
+            <div>
+              <div className="text-2xl font-bold tracking-tight mb-4">
+                F1 <span className="text-primary">Soluções Financeiras</span>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
+                Corretora autorizada Porto Seguro Bank. Especialistas em planejamento patrimonial e consórcios imobiliários estruturados.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-foreground">Links Úteis</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><a href="#" className="hover:text-primary transition-colors">Campanha Acelera</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Simulador</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Dúvidas Frequentes</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-foreground">Contato</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>Av. Brigadeiro Faria Lima, São Paulo - SP</li>
+                <li>contato@f1financeira.com.br</li>
+                <li>(11) 99999-9999</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-border pt-8 text-xs text-muted-foreground/60 space-y-4">
+            <p>
+              * Oferta Campanha Acelera sujeita a análise de crédito e condições da administradora Porto Seguro Bank. O benefício da parcela reduzida de até 45% é válido exclusivamente até o momento da contemplação da cota. Após a contemplação, a parcela passará a cobrar o valor integral do crédito somado à diluição da diferença não paga anteriormente.
+            </p>
+            <p>
+              ** A contemplação está condicionada à disponibilidade financeira do grupo e ocorre exclusivamente através de sorteios realizados pela Loteria Federal ou por lances (fixo, livre ou embutido) apurados nas assembleias mensais. Não comercializamos cotas contempladas e não garantimos prazo para contemplação.
+            </p>
+            <p className="text-center mt-8">
+              &copy; {new Date().getFullYear()} F1 Soluções Financeiras. Todos os direitos reservados.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+// Minimal Badge implementation for the calculator
+function Badge({ children, className, variant = "default" }: { children: React.ReactNode, className?: string, variant?: string }) {
+  return (
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className}`}>
+      {children}
+    </span>
+  );
+}

@@ -14,3 +14,31 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Capture a new lead from the landing page form
+ * @summary Create lead
+ */
+export const createLeadBodyNameMin = 2;
+export const createLeadBodyNameMax = 120;
+
+export const createLeadBodyWhatsappMin = 10;
+export const createLeadBodyWhatsappMax = 20;
+
+export const CreateLeadBody = zod.object({
+  name: zod.string().min(createLeadBodyNameMin).max(createLeadBodyNameMax),
+  email: zod.string().email(),
+  whatsapp: zod
+    .string()
+    .min(createLeadBodyWhatsappMin)
+    .max(createLeadBodyWhatsappMax),
+  creditValue: zod.enum([
+    "100000",
+    "200000",
+    "300000",
+    "500000",
+    "750000",
+    "1000000",
+    "acima",
+  ]),
+});

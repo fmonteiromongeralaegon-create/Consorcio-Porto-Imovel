@@ -8,3 +8,46 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type CreateLeadBodyCreditValue =
+  (typeof CreateLeadBodyCreditValue)[keyof typeof CreateLeadBodyCreditValue];
+
+export const CreateLeadBodyCreditValue = {
+  NUMBER_100000: "100000",
+  NUMBER_200000: "200000",
+  NUMBER_300000: "300000",
+  NUMBER_500000: "500000",
+  NUMBER_750000: "750000",
+  NUMBER_1000000: "1000000",
+  acima: "acima",
+} as const;
+
+export interface CreateLeadBody {
+  /**
+   * @minLength 2
+   * @maxLength 120
+   */
+  name: string;
+  email: string;
+  /**
+   * @minLength 10
+   * @maxLength 20
+   */
+  whatsapp: string;
+  creditValue: CreateLeadBodyCreditValue;
+}
+
+export interface LeadResponse {
+  id: number;
+  name: string;
+  email: string;
+  whatsapp: string;
+  creditValue: string;
+  createdAt: string;
+  message: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+  details?: string;
+}

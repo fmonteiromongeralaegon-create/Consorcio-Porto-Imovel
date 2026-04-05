@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: leads
+    description: Lead capture operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /leads:
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Create lead
+      description: Capture a new lead from the landing page form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLeadBody"
+      responses:
+        "201":
+          description: Lead created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +66,67 @@ components:
           type: string
       required:
         - status
-
+    CreateLeadBody:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        email:
+          type: string
+          format: email
+        whatsapp:
+          type: string
+          minLength: 10
+          maxLength: 20
+        creditValue:
+          type: string
+          enum:
+            - "100000"
+            - "200000"
+            - "300000"
+            - "500000"
+            - "750000"
+            - "1000000"
+            - "acima"
+      required:
+        - name
+        - email
+        - whatsapp
+        - creditValue
+    LeadResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        whatsapp:
+          type: string
+        creditValue:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        message:
+          type: string
+      required:
+        - id
+        - name
+        - email
+        - whatsapp
+        - creditValue
+        - createdAt
+        - message
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        details:
+          type: string
+      required:
+        - error

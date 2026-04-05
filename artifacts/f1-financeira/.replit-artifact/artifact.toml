@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "F1 Soluções Financeiras - Landing Page"
+version = "1.0.0"
+id = "artifacts/f1-financeira"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22026
+
+[services.development]
+run = "pnpm --filter @workspace/f1-financeira run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/f1-financeira", "run", "build" ]
+publicDir = "artifacts/f1-financeira/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22026"
+BASE_PATH = "/"

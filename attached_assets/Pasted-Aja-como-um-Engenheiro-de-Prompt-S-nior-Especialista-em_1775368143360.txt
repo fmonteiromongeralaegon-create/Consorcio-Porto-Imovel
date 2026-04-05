@@ -1,0 +1,29 @@
+Aja como um Engenheiro de Prompt Sênior, Especialista em CRO (Conversion Rate Optimization) e Desenvolvedor Full-Stack especializado em Fintechs.
+Sua missão é projetar e codificar uma Landing Page de Alta Performance para a F1 Soluções Financeiras, focada na venda de Consórcio de Imóveis Porto Seguro Bank.
+DIRETRIZES ESTRATÉGICAS (BASEADAS NO PLAYBOOK ANEXADO):
+FOCO NA CAMPANHA "ACELERA": Destaque com prioridade visual a diluição do custo de adesão no contrato e o redutor de 45% na parcela até a contemplação.
+ARGUMENTAÇÃO TÉCNICA: Use os dados do Playbook para explicar que o consórcio é planejamento (fugir dos juros do financiamento). Use a seção "Quebra de Objeções" do PDF para criar uma seção de FAQ e "Por que nós?" extremamente persuasiva.
+COMPLIANCE GOOGLE ADS: É PROIBIDO prometer "contemplação garantida", "entrega imediata" ou usar termos como "investimento sem risco". Use linguagem de "Planejamento Patrimonial", "Sorteio e Lance" e "Sujeito a análise de crédito".
+DESIGN SYSTEM: Fuja do aspecto "site de IA". Quero um layout "Dark Mode Premium" ou "Clean Modern" (estilo Apple/Fintech), usando a paleta de cores da PortoBank (Azul Porto, Branco e variações de cinza executivo), com tipografia sans-serif moderna (Inter ou Montserrat).
+ENTREGÁVEIS OBRIGATÓRIOS:
+PASSO 1: ARQUITETURA E COPY (PORTUGUÊS-BR)
+Crie uma Headline matadora (Ex: "O caminho inteligente para o seu imóvel: 45% de redução na parcela e adesão facilitada").
+Estruture as seções: Hero (Oferta + Form), Prova Social (Logos Porto Seguro), Diferenciais (Adesão Diluída, Sem Juros, Flexibilidade), Comparativo (Consórcio vs Financiamento), FAQ (baseado no Guia de Dúvidas do PDF) e Rodapé com Disclaimers Legais.
+PASSO 2: DESIGN UI/UX
+Descreva o layout visual: espaçamento (whitespace), uso de cards com glassmorphism, botões de CTA (Call to Action) com micro-interações e hierarquia visual clara.
+PASSO 3: CÓDIGO FRONTEND (NEXT.JS + TAILWIND CSS + TYPESCRIPT)
+Gere o código completo de um componente único LandingPage.tsx.
+Use Tailwind CSS para estilização premium.
+Inclua um formulário de captura de leads com validação (Nome, E-mail, WhatsApp, Valor do Crédito).
+Implemente um componente de "Calculadora de Parcelas" visual (estática ou funcional simples) que mostre o benefício dos 45% de redução.
+Adicione um botão flutuante de WhatsApp que direcione para o fechamento.
+PASSO 4: BACKEND (API ROUTE)
+Crie uma API Route em Next.js (/api/leads) para receber os dados do formulário, validar o esquema e simular o envio para um CRM ou Webhook.
+PASSO 5: SEO E ADS CONFIG
+Gere as Meta Tags (Title, Description) otimizadas para "Consórcio de Imóveis Porto Seguro".
+Liste 10 palavras-chave negativas para evitar cliques desqualificados no Google Ads.
+REGRAS DE OURO:
+O código deve ser limpo, modular e pronto para copiar e colar.
+A copy deve ser focada em "Venda Consultiva", tratando o cliente como um investidor/planejador.
+Use os termos técnicos do Playbook (Lance embutido, lance fixo, taxa de administração antecipada).
+COMECE AGORA A GERAÇÃO COMPLETA.
