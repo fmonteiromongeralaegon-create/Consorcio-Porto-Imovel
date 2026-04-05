@@ -365,7 +365,7 @@ export default function LandingPage() {
             </div>
             <div className="w-24 sm:w-px sm:h-8 h-px bg-border/60" />
             <p className="text-xs text-muted-foreground text-center sm:text-left max-w-xs">
-              Grupo Porto — uma das maiores seguradoras do Brasil, com mais de 35 anos de história.
+              Porto Seguro — uma das maiores seguradoras do Brasil, com 81 anos de operação e Porto Consórcio com 40 anos de experiência no mercado.
             </p>
           </div>
         </div>
@@ -628,7 +628,7 @@ export default function LandingPage() {
               {/* Overlay badge */}
               <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-background/70 backdrop-blur-md border border-border/50">
                 <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1">Porto Seguro Bank</p>
-                <p className="text-sm font-semibold text-foreground">Especialistas em Consórcio Imobiliário há mais de 30 anos</p>
+                <p className="text-sm font-semibold text-foreground">Porto Consórcio — 40 anos de experiência no mercado imobiliário</p>
               </div>
             </motion.div>
 
