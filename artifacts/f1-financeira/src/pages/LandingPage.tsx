@@ -500,7 +500,7 @@ export default function LandingPage() {
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3 text-foreground font-medium">
                     <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                    <span>Zero juros. Apenas uma taxa de administração fixa e diluída.</span>
+                    <span>Zero juros. Apenas uma taxa de administração fixa.</span>
                   </li>
                   <li className="flex items-start gap-3 text-foreground font-medium">
                     <span className="mt-1 block w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
