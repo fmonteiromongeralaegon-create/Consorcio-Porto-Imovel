@@ -1,8 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+
+import heroBuildingImg from "@assets/generated_images/hero-building.png";
+import luxuryInteriorImg from "@assets/generated_images/luxury-interior.png";
+import financialPlanningImg from "@assets/generated_images/financial-planning.png";
 import {
   Building2,
   TrendingDown,
@@ -146,7 +150,20 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="relative pt-24 pb-20 lg:pt-32 lg:pb-28 overflow-hidden bg-background">
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/40 via-background to-background"></div>
+        {/* Background building image — right half, with dark gradient overlay */}
+        <div className="absolute inset-y-0 right-0 w-full lg:w-1/2 z-0 pointer-events-none">
+          <img
+            src={heroBuildingImg}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover object-center opacity-25"
+          />
+          {/* Left-to-right gradient so the image fades into the left content */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+          {/* Bottom fade */}
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+        </div>
+        <div className="absolute inset-0 z-0 opacity-30 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/40 via-background to-transparent"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -303,6 +320,48 @@ export default function LandingPage() {
             <div className="flex items-center gap-2 text-2xl font-bold text-foreground">
               <Landmark className="w-8 h-8 text-primary" />
               <span>PortoBank</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Luxury Property Image Section */}
+      <section className="relative h-[420px] md:h-[520px] overflow-hidden">
+        <img
+          src={luxuryInteriorImg}
+          alt="Imóvel de alto padrão"
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center px-4 max-w-3xl"
+          >
+            <p className="text-primary text-sm font-semibold tracking-[0.25em] uppercase mb-4">Planejamento Patrimonial</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight drop-shadow-lg">
+              O imóvel dos seus sonhos começa com a decisão certa.
+            </h2>
+          </motion.div>
+        </div>
+        {/* Decorative stats bar at the bottom */}
+        <div className="absolute bottom-0 left-0 right-0 bg-background/80 backdrop-blur-md border-t border-border/30">
+          <div className="container mx-auto px-4 py-4">
+            <div className="grid grid-cols-3 divide-x divide-border/30">
+              {[
+                { label: "Grupos Disponíveis", value: "+900" },
+                { label: "Anos de Mercado", value: "30+" },
+                { label: "Contemplações Realizadas", value: "Milhares" },
+              ].map((stat, i) => (
+                <div key={i} className="text-center px-4">
+                  <p className="text-xl md:text-2xl font-bold text-primary">{stat.value}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -502,29 +561,70 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section className="py-24 bg-muted/20">
+      <section className="py-24 bg-muted/20 overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">A Jornada do Investidor</h2>
-            <p className="text-lg text-muted-foreground">Um processo transparente, seguro e estruturado para o seu sucesso financeiro.</p>
-          </div>
-
-          <div className="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { num: "01", title: "Estruturação", desc: "Definimos o crédito ideal e a melhor estratégia de lances para o seu perfil." },
-              { num: "02", title: "Adesão Facilitada", desc: "Entrada no grupo Porto Seguro com taxa diluída e parcela reduzida em 45%." },
-              { num: "03", title: "Contemplação", desc: "Participação mensal via sorteio, lance fixo, lance livre ou lance embutido." },
-              { num: "04", title: "Aquisição", desc: "Crédito liberado. Compre imóveis residenciais, comerciais, terrenos ou construa." }
-            ].map((step, i) => (
-              <div key={i} className="relative">
-                {i !== 3 && <div className="hidden lg:block absolute top-6 left-[60%] w-full h-px bg-border z-0"></div>}
-                <div className="relative z-10 bg-muted/20 w-12 h-12 rounded-full border border-border flex items-center justify-center text-lg font-bold text-primary mb-6">
-                  {step.num}
-                </div>
-                <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
-                <p className="text-sm text-muted-foreground">{step.desc}</p>
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left: image */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="relative rounded-2xl overflow-hidden h-[480px] shadow-2xl"
+            >
+              <img
+                src={financialPlanningImg}
+                alt="Planejamento financeiro estratégico"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-background/20"></div>
+              {/* Overlay badge */}
+              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-background/70 backdrop-blur-md border border-border/50">
+                <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1">Porto Seguro Bank</p>
+                <p className="text-sm font-semibold text-foreground">Especialistas em Consórcio Imobiliário há mais de 30 anos</p>
               </div>
-            ))}
+            </motion.div>
+
+            {/* Right: steps */}
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="mb-12"
+              >
+                <h2 className="text-3xl md:text-4xl font-bold mb-4">A Jornada do Investidor</h2>
+                <p className="text-lg text-muted-foreground">Um processo transparente, seguro e estruturado para o seu sucesso financeiro.</p>
+              </motion.div>
+
+              <div className="space-y-8">
+                {[
+                  { num: "01", title: "Estruturação", desc: "Definimos o crédito ideal e a melhor estratégia de lances para o seu perfil de investidor." },
+                  { num: "02", title: "Adesão Facilitada", desc: "Entrada no grupo Porto Seguro com taxa diluída e parcela reduzida em 45% pela Campanha Acelera." },
+                  { num: "03", title: "Contemplação", desc: "Participação mensal via sorteio, lance fixo, lance livre ou lance embutido. Sem garantia de prazo." },
+                  { num: "04", title: "Aquisição", desc: "Crédito liberado. Compre imóveis residenciais, comerciais, terrenos ou quite um financiamento próprio." }
+                ].map((step, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    className="flex items-start gap-5"
+                  >
+                    <div className="shrink-0 w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-base font-bold text-primary">
+                      {step.num}
+                    </div>
+                    <div className="pt-2">
+                      <h3 className="text-lg font-semibold mb-1">{step.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -582,7 +682,13 @@ export default function LandingPage() {
 
       {/* CTA Section */}
       <section className="py-24 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-overlay"></div>
+        <img
+          src={heroBuildingImg}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-10 mix-blend-luminosity"
+        />
+        <div className="absolute inset-0 bg-primary/80"></div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <h2 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-6">Pronto para otimizar seu capital?</h2>
           <p className="text-primary-foreground/80 text-lg md:text-xl max-w-2xl mx-auto mb-10">
