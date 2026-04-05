@@ -573,7 +573,7 @@ export default function LandingPage() {
 
                     <div className="space-y-3">
                       <div className="p-3 rounded-xl bg-background border border-border flex justify-between items-center">
-                        <span className="text-muted-foreground text-sm">Grupo</span>
+                        <span className="text-muted-foreground text-sm">Prazo</span>
                         <span className="font-semibold text-sm">I0515 — {months} meses</span>
                       </div>
                       <div className="p-3 rounded-xl bg-background border border-border flex justify-between items-center">
