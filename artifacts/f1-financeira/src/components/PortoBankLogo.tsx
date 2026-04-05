@@ -23,7 +23,7 @@ export function PortoBankLogo({ height = 36, className = "" }: PortoBankLogoProp
 
   return (
     <div
-      className={className}
+      className="ml-[40px] mr-[40px]"
       style={{
         height,
         width: containerWidth,
