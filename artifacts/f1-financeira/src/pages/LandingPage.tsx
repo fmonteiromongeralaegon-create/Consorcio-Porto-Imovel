@@ -797,9 +797,19 @@ export default function LandingPage() {
             <div>
               <h4 className="font-semibold mb-4 text-foreground">Contato</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Av. Brigadeiro Faria Lima, São Paulo - SP</li>
-                <li>contato@f1financeira.com.br</li>
-                <li>(11) 99999-9999</li>
+                <li>Rua Pedro Antonio Luiz, 156 sl 12</li>
+                <li>Ribeirão Preto - SP</li>
+                <li>CNPJ: 55.225.287/0001-40</li>
+                <li>
+                  <a href="mailto:contato@f1solucoesfinanceiras.com.br" className="hover:text-primary transition-colors">
+                    contato@f1solucoesfinanceiras.com.br
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/5516988602882" className="hover:text-primary transition-colors">
+                    (16) 98860-2882
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
