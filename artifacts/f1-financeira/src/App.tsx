@@ -4,6 +4,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import LandingPage from "@/pages/LandingPage";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsAndConditions from "@/pages/TermsAndConditions";
+import LegalDisclaimer from "@/pages/LegalDisclaimer";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -12,13 +15,15 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
+      <Route path="/politica-de-privacidade" component={PrivacyPolicy} />
+      <Route path="/termos-e-condicoes" component={TermsAndConditions} />
+      <Route path="/aviso-legal" component={LegalDisclaimer} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
 function App() {
-  // Force dark mode
   useEffect(() => {
     document.documentElement.classList.add("dark");
   }, []);

@@ -821,9 +821,16 @@ export default function LandingPage() {
             <p>
               ** A contemplação está condicionada à disponibilidade financeira do grupo e ocorre exclusivamente através de sorteios realizados pela Loteria Federal ou por lances (fixo, livre ou embutido) apurados nas assembleias mensais. Não comercializamos cotas contempladas e não garantimos prazo para contemplação.
             </p>
-            <p className="text-center mt-8">
-              &copy; {new Date().getFullYear()} F1 Soluções Financeiras. Todos os direitos reservados.
-            </p>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-8 text-center">
+              <span>&copy; {new Date().getFullYear()} F1 Soluções Financeiras. Todos os direitos reservados.</span>
+            </div>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-3">
+              <a href="/politica-de-privacidade" className="hover:text-primary transition-colors">Política de Privacidade</a>
+              <span>·</span>
+              <a href="/termos-e-condicoes" className="hover:text-primary transition-colors">Termos e Condições</a>
+              <span>·</span>
+              <a href="/aviso-legal" className="hover:text-primary transition-colors">Aviso Legal</a>
+            </div>
           </div>
         </div>
       </footer>
