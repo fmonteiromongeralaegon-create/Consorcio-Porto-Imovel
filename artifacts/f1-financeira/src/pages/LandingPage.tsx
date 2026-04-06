@@ -190,7 +190,7 @@ export default function LandingPage() {
 
       {/* Floating WhatsApp */}
       <a
-        href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Cons%C3%B3rcio%20de%20Im%C3%B3veis%20Porto%20Seguro.%20Pode%20me%20ajudar%3F"
+        href="https://wa.me/5516988602882?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Cons%C3%B3rcio%20de%20Im%C3%B3veis%20Porto%20Seguro.%20Pode%20me%20ajudar%3F"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg transition-transform hover:scale-110 flex items-center justify-center"
