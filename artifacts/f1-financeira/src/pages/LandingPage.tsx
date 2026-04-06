@@ -21,7 +21,8 @@ import {
   MessageSquare,
   Landmark,
   PiggyBank,
-  Check
+  Check,
+  Timer
 } from "lucide-react";
 
 import { useCreateLead } from "@workspace/api-client-react";
@@ -249,9 +250,15 @@ export default function LandingPage() {
               <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-tight mb-6">
                 Construa seu patrimônio com a <span className="text-gradient-porto">inteligência</span> que o mercado exige.
               </motion.h1>
-              <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
+              <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted-foreground mb-6 leading-relaxed">
                 Consórcio de Imóveis Porto Seguro. Reduza suas parcelas em <strong className="text-foreground">45% até a contemplação</strong> e fuja dos juros abusivos do financiamento bancário.
               </motion.p>
+              <motion.div variants={fadeUp} className="mb-8">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium">
+                  <Timer className="w-3.5 h-3.5 shrink-0" />
+                  Campanha Acelera vigente até <strong className="font-semibold">30 de abril</strong> — garanta agora as condições atuais
+                </span>
+              </motion.div>
               
               <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 mb-10">
                 <div className="flex items-center gap-3">
@@ -403,7 +410,7 @@ export default function LandingPage() {
                         {!createLead.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
                       </Button>
                       <p className="text-[10px] text-center text-muted-foreground mt-4">
-                        Sujeito a análise de crédito.
+                        Condições da Campanha Acelera válidas até 30/04/2025. Sujeito a análise de crédito.
                       </p>
                     </form>
                   </Form>
@@ -479,6 +486,10 @@ export default function LandingPage() {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-[11px] font-medium mb-4">
+              <Timer className="w-3 h-3" />
+              Encerra em 30/04
+            </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Campanha Acelera</h2>
             <p className="text-lg text-muted-foreground">Condições institucionais projetadas para maximizar seu fluxo de caixa durante o planejamento patrimonial.</p>
           </div>
