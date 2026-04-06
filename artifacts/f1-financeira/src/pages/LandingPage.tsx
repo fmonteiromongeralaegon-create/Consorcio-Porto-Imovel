@@ -410,7 +410,7 @@ export default function LandingPage() {
                         {!createLead.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
                       </Button>
                       <p className="text-[10px] text-center text-muted-foreground mt-4">
-                        Condições da Campanha Acelera válidas até 30/04/2025. Sujeito a análise de crédito.
+                        Condições da Campanha Acelera válidas até 30/04/2026. Sujeito a análise de crédito.
                       </p>
                     </form>
                   </Form>
