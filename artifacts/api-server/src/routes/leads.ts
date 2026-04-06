@@ -1,11 +1,19 @@
 import { Router } from "express";
 import { db, leadsTable } from "@workspace/db";
-import { CreateLeadBody } from "@workspace/api-zod";
+import { z } from "zod";
 
 const router = Router();
 
+// Accepts both predefined enum values and free-text custom credit values
+const LeadSchema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  whatsapp: z.string().min(10).max(20),
+  creditValue: z.string().min(1),
+});
+
 router.post("/", async (req, res) => {
-  const parseResult = CreateLeadBody.safeParse(req.body);
+  const parseResult = LeadSchema.safeParse(req.body);
 
   if (!parseResult.success) {
     res.status(400).json({

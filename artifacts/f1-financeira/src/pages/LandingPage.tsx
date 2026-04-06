@@ -24,7 +24,7 @@ import {
   Check
 } from "lucide-react";
 
-import { useCreateLead, CreateLeadBodyCreditValue } from "@workspace/api-client-react";
+import { useCreateLead } from "@workspace/api-client-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -58,9 +58,7 @@ const formSchema = z.object({
   name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
   email: z.string().email("E-mail inválido"),
   whatsapp: z.string().min(14, "WhatsApp inválido").max(15, "WhatsApp inválido"),
-  creditValue: z.nativeEnum(CreateLeadBodyCreditValue, {
-    errorMap: () => ({ message: "Selecione o valor do crédito" }),
-  }),
+  creditValue: z.string().min(1, "Informe o valor do crédito"),
 });
 
 // --- WhatsApp Mask ---
@@ -86,9 +84,22 @@ const staggerContainer = {
   },
 };
 
+// --- Currency mask (R$ 000.000) ---
+const maskCurrency = (raw: string): string => {
+  const digits = raw.replace(/\D/g, "").slice(0, 10);
+  if (!digits) return "";
+  const num = parseInt(digits, 10);
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: 0,
+  }).format(num);
+};
+
 export default function LandingPage() {
   const { toast } = useToast();
   const createLead = useCreateLead();
+  const [customValueMode, setCustomValueMode] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -96,7 +107,7 @@ export default function LandingPage() {
       name: "",
       email: "",
       whatsapp: "",
-      creditValue: undefined,
+      creditValue: "",
     },
   });
 
@@ -329,23 +340,56 @@ export default function LandingPage() {
                         name="creditValue"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Valor do Crédito</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <div className="flex items-center justify-between">
+                              <FormLabel>Valor do Crédito</FormLabel>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setCustomValueMode((v) => !v);
+                                  field.onChange("");
+                                }}
+                                className="text-xs text-primary hover:text-primary/80 transition-colors underline underline-offset-2"
+                              >
+                                {customValueMode ? "← Escolher faixa" : "Digitar valor exato →"}
+                              </button>
+                            </div>
+
+                            {customValueMode ? (
                               <FormControl>
-                                <SelectTrigger className="bg-background/50">
-                                  <SelectValue placeholder="Selecione o valor" />
-                                </SelectTrigger>
+                                <div className="relative">
+                                  <Input
+                                    placeholder="Ex: R$ 350.000"
+                                    className="bg-background/50"
+                                    value={field.value}
+                                    onChange={(e) =>
+                                      field.onChange(maskCurrency(e.target.value))
+                                    }
+                                    inputMode="numeric"
+                                    autoFocus
+                                  />
+                                </div>
                               </FormControl>
-                              <SelectContent>
-                                <SelectItem value="100000">R$ 100.000</SelectItem>
-                                <SelectItem value="200000">R$ 200.000</SelectItem>
-                                <SelectItem value="300000">R$ 300.000</SelectItem>
-                                <SelectItem value="500000">R$ 500.000</SelectItem>
-                                <SelectItem value="750000">R$ 750.000</SelectItem>
-                                <SelectItem value="1000000">R$ 1.000.000</SelectItem>
-                                <SelectItem value="acima">Acima de R$ 1.000.000</SelectItem>
-                              </SelectContent>
-                            </Select>
+                            ) : (
+                              <Select
+                                onValueChange={field.onChange}
+                                value={field.value || ""}
+                              >
+                                <FormControl>
+                                  <SelectTrigger className="bg-background/50">
+                                    <SelectValue placeholder="Selecione o valor" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  <SelectItem value="Até R$ 200.000">Até R$ 200.000</SelectItem>
+                                  <SelectItem value="R$ 200.000 a R$ 300.000">R$ 200.000 a R$ 300.000</SelectItem>
+                                  <SelectItem value="R$ 300.000 a R$ 400.000">R$ 300.000 a R$ 400.000</SelectItem>
+                                  <SelectItem value="R$ 400.000 a R$ 500.000">R$ 400.000 a R$ 500.000</SelectItem>
+                                  <SelectItem value="R$ 500.000 a R$ 750.000">R$ 500.000 a R$ 750.000</SelectItem>
+                                  <SelectItem value="R$ 750.000 a R$ 1.000.000">R$ 750.000 a R$ 1.000.000</SelectItem>
+                                  <SelectItem value="Acima de R$ 1.000.000">Acima de R$ 1.000.000</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            )}
                             <FormMessage />
                           </FormItem>
                         )}
