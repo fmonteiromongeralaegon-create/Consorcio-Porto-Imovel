@@ -130,30 +130,30 @@ export default function LandingPage() {
     );
   };
 
-  // --- Calculator State (Grupo I0515 — 196 meses, Taxa Adm 0,1% a.m.) ---
-  const PLANOS: Array<{ credito: number; semOferta: number; primeiroMes: number; demaisParcelas: number }> = [
-    { credito: 280000,  semOferta: 7328,  primeiroMes: 6550,  demaisParcelas: 950  },
-    { credito: 300000,  semOferta: 7852,  primeiroMes: 7018,  demaisParcelas: 1018 },
-    { credito: 320000,  semOferta: 8375,  primeiroMes: 7486,  demaisParcelas: 1086 },
-    { credito: 340000,  semOferta: 8898,  primeiroMes: 7954,  demaisParcelas: 1154 },
-    { credito: 360000,  semOferta: 9422,  primeiroMes: 8422,  demaisParcelas: 1222 },
-    { credito: 380000,  semOferta: 9945,  primeiroMes: 8890,  demaisParcelas: 1290 },
-    { credito: 400000,  semOferta: 10469, primeiroMes: 9358,  demaisParcelas: 1358 },
-    { credito: 420000,  semOferta: 10992, primeiroMes: 9826,  demaisParcelas: 1426 },
-    { credito: 440000,  semOferta: 11516, primeiroMes: 10293, demaisParcelas: 1493 },
-    { credito: 460000,  semOferta: 12039, primeiroMes: 10761, demaisParcelas: 1561 },
-    { credito: 480000,  semOferta: 12563, primeiroMes: 11229, demaisParcelas: 1629 },
-    { credito: 500000,  semOferta: 13086, primeiroMes: 11697, demaisParcelas: 1697 },
-    { credito: 520000,  semOferta: 13610, primeiroMes: 12165, demaisParcelas: 1765 },
-    { credito: 540000,  semOferta: 14133, primeiroMes: 12633, demaisParcelas: 1833 },
-    { credito: 560000,  semOferta: 14657, primeiroMes: 13101, demaisParcelas: 1901 },
+  // --- Calculator State (Grupo I0515 — 196 meses, Taxa Adm 21% total, Fundo de Reserva 2%) ---
+  // semOferta: parcela sem oferta | parcelaReduzida: parcela reduzida + entrada diluída no prazo
+  const PLANOS: Array<{ credito: number; semOferta: number; parcelaReduzida: number }> = [
+    { credito: 280000, semOferta: 7459,  parcelaReduzida: 1097 },
+    { credito: 300000, semOferta: 7992,  parcelaReduzida: 1175 },
+    { credito: 320000, semOferta: 8524,  parcelaReduzida: 1254 },
+    { credito: 340000, semOferta: 9057,  parcelaReduzida: 1332 },
+    { credito: 360000, semOferta: 9590,  parcelaReduzida: 1411 },
+    { credito: 380000, semOferta: 10123, parcelaReduzida: 1489 },
+    { credito: 400000, semOferta: 10656, parcelaReduzida: 1567 },
+    { credito: 420000, semOferta: 11188, parcelaReduzida: 1646 },
+    { credito: 440000, semOferta: 11721, parcelaReduzida: 1724 },
+    { credito: 460000, semOferta: 12254, parcelaReduzida: 1803 },
+    { credito: 480000, semOferta: 12787, parcelaReduzida: 1881 },
+    { credito: 500000, semOferta: 13320, parcelaReduzida: 1959 },
+    { credito: 520000, semOferta: 13852, parcelaReduzida: 2037 },
+    { credito: 540000, semOferta: 14385, parcelaReduzida: 2116 },
+    { credito: 560000, semOferta: 14918, parcelaReduzida: 2194 },
   ];
 
   const [creditAmount, setCreditAmount] = useState<number>(300000);
-  const planoAtual = PLANOS.find(p => p.credito === creditAmount) ?? PLANOS[1];
+  const planoAtual       = PLANOS.find(p => p.credito === creditAmount) ?? PLANOS[1];
   const standardInstallment = planoAtual.semOferta;
-  const reducedInstallment  = planoAtual.demaisParcelas;
-  const firstInstallment    = planoAtual.primeiroMes;
+  const reducedInstallment  = planoAtual.parcelaReduzida;
   const monthlySavings      = standardInstallment - reducedInstallment;
   const months              = 196;
 
@@ -663,48 +663,68 @@ export default function LandingPage() {
                         <span className="text-muted-foreground text-sm">Prazo</span>
                         <span className="font-semibold text-sm">I0515 — {months} meses</span>
                       </div>
+                      <div className="p-3 rounded-xl bg-background border border-primary/30 flex justify-between items-center">
+                        <span className="text-muted-foreground text-sm">Taxa Administrativa</span>
+                        <span className="font-bold text-sm text-primary">21% total</span>
+                      </div>
                       <div className="p-3 rounded-xl bg-background border border-border flex justify-between items-center">
-                        <span className="text-muted-foreground text-sm">Taxa Adm</span>
-                        <span className="font-semibold text-sm">0,1% ao mês (21% total)</span>
+                        <span className="text-muted-foreground text-sm">Fundo de Reserva</span>
+                        <span className="font-semibold text-sm">2%</span>
                       </div>
                       <div className="p-3 rounded-xl bg-background border border-border flex justify-between items-center">
                         <span className="text-muted-foreground text-sm">Lance Fixo</span>
-                        <span className="font-semibold text-sm">40% · Lance Embutido 30%</span>
+                        <span className="font-semibold text-sm">40% · Embutido 30%</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="p-8 md:p-12 bg-primary/5 flex flex-col justify-center">
-                    <h3 className="text-xl font-semibold mb-6">Comparativo de Parcelas</h3>
-                    
-                    <div className="space-y-5 mb-8">
-                      <div className="flex justify-between items-center py-3 border-b border-border/50">
-                        <span className="text-muted-foreground text-sm">Parcela sem Oferta</span>
-                        <span className="font-medium line-through decoration-red-500/60 text-muted-foreground">{formatCurrency(standardInstallment)}</span>
+                    <h3 className="text-xl font-semibold mb-6">Simulação — Campanha Acelera</h3>
+
+                    <div className="space-y-4 mb-8">
+                      {/* Parcela sem oferta */}
+                      <div className="p-4 rounded-xl bg-background/60 border border-border/60">
+                        <div className="flex justify-between items-center">
+                          <span className="text-muted-foreground text-sm">Parcela sem oferta</span>
+                          <span className="font-semibold text-base line-through decoration-red-500/70 text-muted-foreground">
+                            {formatCurrency(standardInstallment)}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1">Valor da parcela padrão do grupo, sem condições da campanha.</p>
                       </div>
 
-                      <div className="flex justify-between items-center py-3 border-b border-border/50">
-                        <span className="text-sm text-muted-foreground">1º mês (Entrada + Parcela)</span>
-                        <span className="font-semibold">{formatCurrency(firstInstallment)}</span>
+                      {/* Seta */}
+                      <div className="flex justify-center">
+                        <div className="flex flex-col items-center gap-0.5">
+                          <div className="w-px h-3 bg-primary/40" />
+                          <div className="w-2 h-2 border-r-2 border-b-2 border-primary/60 rotate-45 -mt-1" />
+                        </div>
                       </div>
 
-                      <div className="flex justify-between items-center py-2">
-                        <span className="font-semibold text-primary flex items-center gap-2">
-                          Demais Parcelas <Badge variant="default" className="bg-primary/20 text-primary hover:bg-primary/20 text-xs">-45%</Badge>
-                        </span>
-                        <span className="text-3xl font-bold text-primary">{formatCurrency(reducedInstallment)}</span>
+                      {/* Parcela reduzida */}
+                      <div className="p-4 rounded-xl bg-primary/10 border-2 border-primary/40 relative overflow-hidden">
+                        <div className="absolute top-3 right-3">
+                          <Badge variant="default" className="bg-primary/20 text-primary hover:bg-primary/20 text-xs font-bold">
+                            Campanha Acelera
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-primary font-medium mb-1">Parcela reduzida + entrada diluída</p>
+                        <p className="text-4xl font-bold text-primary">{formatCurrency(reducedInstallment)}</p>
+                        <p className="text-xs text-muted-foreground mt-2">
+                          Inclui lance embutido diluído no prazo do grupo. Sujeito a sorteio e lance.
+                        </p>
                       </div>
-                      <p className="text-xs text-muted-foreground -mt-2">Parcelas reduzidas até a contemplação. Sujeito a sorteio e lance.</p>
                     </div>
 
-                    <div className="pt-6 border-t border-primary/10">
+                    <div className="pt-5 border-t border-primary/10">
                       <div className="flex items-start gap-4">
                         <div className="w-10 h-10 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center shrink-0">
                           <PiggyBank className="w-5 h-5" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium">Economia mensal pré-contemplação</p>
-                          <p className="text-2xl font-bold text-green-500">{formatCurrency(monthlySavings)}</p>
+                          <p className="text-sm font-medium text-muted-foreground">Economia mensal pré-contemplação</p>
+                          <p className="text-2xl font-bold text-green-400">{formatCurrency(monthlySavings)}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">por mês a menos no seu fluxo de caixa</p>
                         </div>
                       </div>
                     </div>
