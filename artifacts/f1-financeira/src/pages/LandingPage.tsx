@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -54,6 +54,11 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 
+// Meta Pixel global type declaration
+declare global {
+  function fbq(event: string, action: string, params?: Record<string, unknown>): void;
+}
+
 // --- Form Schema ---
 const formSchema = z.object({
   name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
@@ -101,6 +106,13 @@ export default function LandingPage() {
   const { toast } = useToast();
   const createLead = useCreateLead();
   const [customValueMode, setCustomValueMode] = useState(false);
+
+  // Fire Meta Pixel Lead event when the thank-you screen is shown
+  useEffect(() => {
+    if (createLead.isSuccess && typeof fbq === "function") {
+      fbq("track", "Lead");
+    }
+  }, [createLead.isSuccess]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
