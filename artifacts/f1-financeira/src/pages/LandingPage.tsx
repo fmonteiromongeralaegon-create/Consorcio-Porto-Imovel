@@ -791,7 +791,7 @@ export default function LandingPage() {
                 {[
                   { num: "01", title: "Estruturação", desc: "Definimos o crédito ideal e a melhor estratégia de lances para o seu perfil de investidor." },
                   { num: "02", title: "Adesão Facilitada", desc: "Entrada no grupo Porto Seguro com taxa diluída e parcela reduzida em 45% pela Campanha Acelera." },
-                  { num: "03", title: "Contemplação", desc: "Participação mensal via sorteio, lance fixo, lance livre ou lance embutido. Sem garantia de prazo." },
+                  { num: "03", title: "Contemplação", desc: "Participação mensal via sorteio, lance fixo, lance livre ou lance embutido." },
                   { num: "04", title: "Aquisição", desc: "Crédito liberado. Compre imóveis residenciais, comerciais, terrenos ou quite um financiamento próprio." }
                 ].map((step, i) => (
                   <motion.div
