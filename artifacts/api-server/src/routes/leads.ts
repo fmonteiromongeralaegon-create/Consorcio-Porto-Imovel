@@ -7,6 +7,109 @@ const router = Router();
 
 const SPREADSHEET_ID = "1NjQVQzDSTvSoAITxAXdGFw5PTVsBgFjCIzReLvXzCd0";
 
+// ── Kommo CRM Configuration ──────────────────────────────────────────
+const KOMMO_BASE_URL = "https://flaviosmonteiros.kommo.com/api/v4";
+const KOMMO_TOKEN = process.env.KOMMO_TOKEN ?? "";
+
+// Pipeline & status IDs
+const KOMMO_PIPELINE_ID = 4367288;            // Funil de vendas
+const KOMMO_STATUS_ID   = 82502735;           // Financiamento
+
+// Contact custom field IDs
+const KOMMO_PHONE_FIELD_ID        = 1047098;  // Phone (multitext)
+const KOMMO_PHONE_ENUM_MOB        = 611846;   // MOB enum
+const KOMMO_EMAIL_FIELD_ID        = 1047100;  // Email (multitext)
+const KOMMO_EMAIL_ENUM_PRIV       = 611856;   // PRIV enum
+const KOMMO_CREDIT_VALUE_FIELD_ID = 1052451;  // Valor do Crédito (numeric, contact-level)
+
+/**
+ * Extract a numeric value from a credit value string.
+ * Examples:
+ *   "R$ 750.000 a R$ 1.000.000" → 750000
+ *   "R$ 150.000 a R$ 300.000"   → 150000
+ *   "500000"                     → 500000
+ * Falls back to 0 if no number is found.
+ */
+function parseCreditValueToNumber(creditValue: string): number {
+  // Try to grab the first monetary number from the string
+  const match = creditValue.replace(/\./g, "").match(/(\d[\d,]*)/);
+  if (match) {
+    return parseInt(match[1].replace(/,/g, ""), 10) || 0;
+  }
+  return 0;
+}
+
+/**
+ * Send lead + contact to Kommo CRM using the "complex lead" endpoint.
+ * This creates both the lead and contact in a single API call.
+ */
+async function sendLeadToKommo(lead: {
+  name: string;
+  email: string;
+  whatsapp: string;
+  creditValue: string;
+}) {
+  if (!KOMMO_TOKEN) {
+    console.warn("KOMMO_TOKEN not set – skipping Kommo integration");
+    return;
+  }
+
+  const creditNumeric = parseCreditValueToNumber(lead.creditValue);
+
+  const payload = [
+    {
+      name: `Lead Site Consórcio – ${lead.name}`,
+      pipeline_id: KOMMO_PIPELINE_ID,
+      status_id: KOMMO_STATUS_ID,
+      _embedded: {
+        tags: [{ name: "Site Consórcio" }],
+        contacts: [
+          {
+            first_name: lead.name,
+            custom_fields_values: [
+              {
+                field_id: KOMMO_PHONE_FIELD_ID,
+                values: [{ value: lead.whatsapp, enum_id: KOMMO_PHONE_ENUM_MOB }],
+              },
+              {
+                field_id: KOMMO_EMAIL_FIELD_ID,
+                values: [{ value: lead.email, enum_id: KOMMO_EMAIL_ENUM_PRIV }],
+              },
+              {
+                field_id: KOMMO_CREDIT_VALUE_FIELD_ID,
+                values: [{ value: creditNumeric }],
+              },
+            ],
+          },
+        ],
+      },
+    },
+  ];
+
+  try {
+    const response = await fetch(`${KOMMO_BASE_URL}/leads/complex`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${KOMMO_TOKEN}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const errorBody = await response.text();
+      console.error(`Kommo API error ${response.status}: ${errorBody}`);
+      return;
+    }
+
+    const data = await response.json();
+    console.log("Lead sent to Kommo successfully:", JSON.stringify(data));
+  } catch (err) {
+    console.error("Failed to send lead to Kommo:", err);
+  }
+}
+
+// ── Schema ───────────────────────────────────────────────────────────
 // Accepts both predefined enum values and free-text custom credit values
 const LeadSchema = z.object({
   name: z.string().min(2),
@@ -15,6 +118,7 @@ const LeadSchema = z.object({
   creditValue: z.string().min(1),
 });
 
+// ── Google Sheets helpers ────────────────────────────────────────────
 // Cache the first sheet title so we only fetch it once per process
 let cachedSheetTitle: string | null = null;
 
@@ -81,6 +185,7 @@ async function appendLeadToSheet(lead: {
   }
 }
 
+// ── Route ────────────────────────────────────────────────────────────
 router.post("/", async (req, res) => {
   const parseResult = LeadSchema.safeParse(req.body);
 
@@ -110,6 +215,9 @@ router.post("/", async (req, res) => {
 
     // Append to Google Sheets asynchronously (non-blocking)
     appendLeadToSheet(lead);
+
+    // Send to Kommo CRM asynchronously (non-blocking)
+    sendLeadToKommo({ name, email, whatsapp, creditValue });
 
     res.status(201).json({
       id: lead.id,
