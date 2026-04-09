@@ -9,8 +9,15 @@ import TermsAndConditions from "@/pages/TermsAndConditions";
 import LegalDisclaimer from "@/pages/LegalDisclaimer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { useEffect } from "react";
+import { setBaseUrl } from "@workspace/api-client-react";
 
 const queryClient = new QueryClient();
+
+// Configure API base URL for production
+// In development (Replit preview), use relative URLs (empty base)
+// In production (Hostinger), use absolute backend URL
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+setBaseUrl(API_BASE_URL);
 
 function Router() {
   return (
